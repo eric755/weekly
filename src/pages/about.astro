@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../../site.config';
+
+const paragraphs = siteConfig.about.split(/\n{2,}/);
+---
+
+<BaseLayout title="关于" description={`关于 ${siteConfig.title}`}>
+  <div class="page">
+    <h1>关于</h1>
+    <div class="prose">
+      {paragraphs.map((p) => <p>{p}</p>)}
+    </div>
+  </div>
+</BaseLayout>
