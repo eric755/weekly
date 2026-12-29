@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../lib/url';
+
+interface Props {
+  issue: CollectionEntry<'issues'>;
+}
+
+const { issue } = Astro.props;
+const { data } = issue;
+const dateStr = data.date.toISOString().slice(0, 10);
+---
+
+<a class="issue-card" href={url(`/posts/${data.issue}/`)}>
+  {data.cover && (
+    <div class="issue-cover">
+      <img src={url(data.cover)} alt="" loading="lazy" />
+    </div>
+  )}
+  <div class="issue-body">
+    <div class="issue-meta">
+      <span class="issue-no">第 {data.issue} 期</span>
+      <time datetime={dateStr}>{dateStr}</time>
+    </div>
+    <h2 class="issue-title">{data.title}</h2>
+  </div>
+</a>
