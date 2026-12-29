@@ -1,0 +1,39 @@
+---
+import '../../styles/admin.css';
+import { siteConfig } from '../../../site.config';
+import { url } from '../../lib/url';
+
+const config = {
+  owner: siteConfig.githubUser,
+  repo: siteConfig.repoName,
+  branch: 'main',
+  issuesPath: 'src/content/issues',
+  imagesPath: 'public/images',
+  defaultSections: siteConfig.defaultSections,
+};
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#faf8f4" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="周刊后台" />
+    <title>管理后台 · {siteConfig.title}</title>
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="manifest" href={url('/admin/manifest.webmanifest')} />
+  </head>
+  <body>
+    <div id="app" data-config={JSON.stringify(config)}>
+      <div class="admin-page"><p class="hint center">加载中…</p></div>
+    </div>
+    <script>
+      import { initAdmin } from '../../lib/admin/ui';
+      initAdmin();
+    </script>
+  </body>
+</html>
