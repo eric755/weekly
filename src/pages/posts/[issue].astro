@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const issues = await getCollection('issues');
+  return issues.map((issue) => ({
+    params: { issue: String(issue.data.issue) },
+    props: { issue },
+  }));
+}
+
+const { issue } = Astro.props;
+const { data } = issue;
+const { Content, headings } = await render(issue);
+const sections = headings.filter((h) => h.depth === 2);
+const dateStr = data.date.toISOString().slice(0, 10);
+---
+
+<BaseLayout title={`第 ${data.issue} 期 - ${data.title}`} description={data.description} image={data.cover}>
+  <article class="post">
+    <header class="post-head">
+      <div class="issue-meta">
+        <span class="issue-no">第 {data.issue} 期</span>
+        <time datetime={dateStr}>{dateStr}</time>
+      </div>
+      <h1 class="post-title">{data.title}</h1>
+      {data.description && <p class="post-desc">{data.description}</p>}
+    </header>
+    {data.cover && (
+      <div class="post-cover">
+        <img src={url(data.cover)} alt={data.title} />
+      </div>
+    )}
+    {sections.length > 1 && (
+      <nav class="toc">
+        {sections.map((s) => <a href={`#${s.slug}`}>{s.text}</a>)}
+      </nav>
+    )}
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
