@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import IssueCard from '../components/IssueCard.astro';
+import { getCollection } from 'astro:content';
+import { siteConfig } from '../../site.config';
+
+const issues = (await getCollection('issues')).sort((a, b) => b.data.issue - a.data.issue);
+---
+
+<BaseLayout>
+  <p class="hero-desc">{siteConfig.description}</p>
+  {issues.length > 0 ? (
+    <div class="issue-list">
+      {issues.map((issue) => <IssueCard issue={issue} />)}
+    </div>
+  ) : (
+    <p class="empty">还没有内容，去后台发布第一期吧。</p>
+  )}
+</BaseLayout>
